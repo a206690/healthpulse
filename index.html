@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A206690 SUBOZIHAO · TM2213 Android ePortfolio</title>
+<style>
+  :root {
+    --green: #2E7D32;
+    --green-dark: #1B5E20;
+    --bg: #F5F8F5;
+    --card: #FFFFFF;
+    --border: #E3ECE5;
+    --text: #1F2A22;
+    --muted: #5D6B60;
+    --blue: #2563EB;
+    --teal: #0D9488;
+    --purple: #7C3AED;
+    --amber: #D97706;
+    --rose: #E11D48;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  a { color: var(--green-dark); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,0.92);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+  .brand {
+    font-weight: 900; letter-spacing: .3px; text-decoration: none; font-size: 15px;
+    background: linear-gradient(90deg, var(--green), var(--teal));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  nav { display: flex; flex-wrap: wrap; gap: 4px; }
+  nav a { color: var(--text); text-decoration: none; padding: 6px 10px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+  nav a:hover { background: #EAF4EB; color: var(--green-dark); }
+
+  /* ---------------- hero ---------------- */
+  .hero {
+    position: relative; overflow: hidden;
+    padding: 64px 0 34px;
+    background:
+      radial-gradient(900px 400px at 85% 10%, #D8F3E0 0%, transparent 60%),
+      radial-gradient(700px 320px at 10% 90%, #E3E8FF 0%, transparent 60%);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.25fr .85fr; gap: 28px; align-items: center; }
+  .eyebrow { color: var(--green); font-weight: 800; font-size: 12.5px; letter-spacing: 1.2px; text-transform: uppercase; margin: 0 0 10px; }
+  .hero h1 { font-size: clamp(30px, 4.6vw, 44px); line-height: 1.12; margin: 0 0 14px; letter-spacing: -0.6px; }
+  .grad { background: linear-gradient(90deg, var(--green), var(--teal) 70%, var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p.lead { color: var(--muted); max-width: 620px; font-size: 16px; margin: 0 0 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+  .chip { font-size: 12.5px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 1px solid; }
+  .chip-room   { color: #166534; background: #DCFCE7; border-color: #BBF7D0; }
+  .chip-cloud  { color: #1D4ED8; background: #DBEAFE; border-color: #BFDBFE; }
+  .chip-api    { color: #92400E; background: #FEF3C7; border-color: #FDE68A; }
+  .chip-sensor { color: #6D28D9; background: #EDE9FE; border-color: #DDD6FE; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px; margin-right: 10px; }
+  .btn-solid { background: var(--green); color: #fff; box-shadow: 0 6px 16px rgba(46,125,50,.25); }
+  .btn-solid:hover { background: var(--green-dark); }
+  .btn-outline { border: 1px solid var(--border); color: var(--text); background: #fff; }
+  .hero-art { display: flex; justify-content: center; }
+  .hero-art svg { width: 100%; max-width: 300px; height: auto; filter: drop-shadow(0 14px 26px rgba(27,94,32,.18)); }
+
+  .wave { display: block; width: 100%; height: 46px; color: var(--bg); margin-top: 18px; }
+
+  /* ---------------- sections ---------------- */
+  .section { padding: 26px 0 10px; }
+  .kicker { color: var(--green); font-weight: 800; font-size: 12px; letter-spacing: 1.1px; text-transform: uppercase; margin: 0 0 4px; }
+  .section h2 { font-size: 25px; margin: 0 0 4px; letter-spacing: -0.3px; }
+  .section .lead { color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+  .panel {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 22px; margin-bottom: 18px;
+    box-shadow: 0 8px 24px rgba(27,94,32,.06);
+  }
+  .profile { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
+  .avatar {
+    width: 74px; height: 74px; border-radius: 50%;
+    background: linear-gradient(135deg, #2E7D32, #0D9488);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 24px; box-shadow: 0 8px 18px rgba(46,125,50,.28);
+  }
+  .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 22px; }
+  .profile-grid dt { color: var(--muted); font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; margin: 0; }
+  .profile-grid dd { margin: 0 0 6px; font-weight: 600; }
+  .badge-sdg { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: #166534; background: #DCFCE7; border: 1px solid #BBF7D0; padding: 4px 10px; border-radius: 999px; }
+
+  /* ---------------- cards ---------------- */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--accent, var(--green));
+    border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 8px 22px rgba(27,94,32,.06);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(27,94,32,.12); }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .lab-no {
+    font-size: 12px; font-weight: 900; color: #fff; letter-spacing: .4px;
+    background: var(--accent, var(--green)); padding: 3px 10px; border-radius: 999px;
+  }
+  .pill { font-size: 11px; font-weight: 700; background: var(--accent-soft, #EAF4EB); color: var(--accent-dark, var(--green-dark)); padding: 3px 9px; border-radius: 999px; }
+  .card h3 { margin: 0; font-size: 18px; line-height: 1.3; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .shot { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: #F1F6F2; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+  .links a { font-size: 12.5px; font-weight: 700; text-decoration: none; border: 1px solid var(--border); padding: 5px 10px; border-radius: 8px; background: #fff; }
+  .links a:hover { border-color: var(--accent, var(--green)); color: var(--accent-dark, var(--green-dark)); }
+  .refl { font-size: 13.5px; border-left: 3px solid var(--accent, var(--green)); padding-left: 10px; color: var(--text); }
+  .refl b { color: var(--accent-dark, var(--green-dark)); }
+  .video {
+    aspect-ratio: 16 / 9; width: 100%; border: 1px dashed #B9D1BE; border-radius: 12px;
+    background: #F4F9F5; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 14px; color: var(--muted); font-size: 12.5px;
+  }
+  .video iframe { width: 100%; height: 100%; border: 0; border-radius: 12px; display: block; }
+  .video code { background: #fff; border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; }
+
+  /* colour themes per card */
+  .c-blue   { --accent:#2563EB; --accent-dark:#1E40AF; --accent-soft:#DBEAFE; }
+  .c-teal   { --accent:#0D9488; --accent-dark:#115E59; --accent-soft:#CCFBF1; }
+  .c-purple { --accent:#7C3AED; --accent-dark:#5B21B6; --accent-soft:#EDE9FE; }
+  .c-amber  { --accent:#D97706; --accent-dark:#92400E; --accent-soft:#FEF3C7; }
+  .c-rose   { --accent:#E11D48; --accent-dark:#9F1239; --accent-soft:#FFE4E6; }
+  .c-green  { --accent:#2E7D32; --accent-dark:#1B5E20; --accent-soft:#DCFCE7; }
+
+  /* ---------------- reflection timeline ---------------- */
+  .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 6px 0 18px; }
+  .tl-item { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; border-bottom: 3px solid var(--c, var(--green)); }
+  .tl-item b { display: block; font-size: 13.5px; }
+  .tl-item span { font-size: 12px; color: var(--muted); }
+
+  /* ---------------- skills ---------------- */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .skill { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; border-left: 4px solid var(--c, var(--green)); }
+  .skill b { display: block; font-size: 14px; margin-bottom: 2px; }
+  .skill span { color: var(--muted); font-size: 12.5px; }
+
+  .prose p { margin: 0 0 10px; font-size: 14.5px; }
+
+  footer { border-top: 1px solid var(--border); margin-top: 26px; padding: 22px 0 40px; color: var(--muted); font-size: 12.5px; }
+  .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+  @media (max-width: 760px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-art { order: -1; }
+    .hero-art svg { max-width: 200px; }
+    .profile { grid-template-columns: 1fr; }
+    nav a { padding: 5px 7px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home">ANDROID ePORTFOLIO</a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#labs">Labs</a>
+      <a href="#projects">Projects</a>
+      <a href="#reflection">Reflection</a>
+      <a href="#skills">Skills</a>
+      <a href="#resources">Resources</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============================== HOME ============================== -->
+  <section id="home" class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Universiti Kebangsaan Malaysia · TM2213 Mobile Application Programming</p>
+        <h1>Building practical <span class="grad">Android experiences.</span></h1>
+        <p class="lead">
+          This ePortfolio documents my learning and practical work in Android application development,
+          from Jetpack Compose layout and interaction to navigation, Room persistence, REST APIs,
+          Firebase Firestore and device sensors. All labs and projects follow one Sustainable
+          Development Goal: <strong>SDG 3 — Good Health and Well-being</strong>.
+        </p>
+        <div class="chips">
+          <span class="chip chip-room">🗄 Room</span>
+          <span class="chip chip-cloud">☁ Firestore</span>
+          <span class="chip chip-api">🌤 REST API</span>
+          <span class="chip chip-sensor">📱 Accelerometer</span>
+        </div>
+        <a class="btn btn-solid" href="#labs">Explore Lab Work</a>
+        <a class="btn btn-outline" href="#projects">View Projects</a>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 300 420" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2E7D32"/><stop offset="1" stop-color="#0D9488"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#F0FDF4"/><stop offset="1" stop-color="#DCFCE7"/>
+            </linearGradient>
+          </defs>
+          <circle cx="150" cy="210" r="150" fill="url(#g2)"/>
+          <circle cx="238" cy="70" r="26" fill="#FDE68A" opacity=".9"/>
+          <circle cx="52" cy="330" r="18" fill="#BFDBFE" opacity=".9"/>
+          <rect x="82" y="78" width="136" height="264" rx="26" fill="#fff" stroke="url(#g1)" stroke-width="7"/>
+          <rect x="104" y="112" width="92" height="12" rx="6" fill="#DCFCE7"/>
+          <rect x="104" y="134" width="58" height="8" rx="4" fill="#E5E7EB"/>
+          <rect x="104" y="168" width="92" height="64" rx="12" fill="url(#g1)"/>
+          <polyline points="112,206 126,206 134,188 144,220 154,196 164,206 188,206"
+                    fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="104" y="252" width="92" height="12" rx="6" fill="#E5E7EB"/>
+          <rect x="104" y="272" width="70" height="12" rx="6" fill="#E5E7EB"/>
+          <rect x="104" y="296" width="92" height="26" rx="10" fill="#DCFCE7"/>
+          <text x="150" y="314" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#166534">8,450 steps</text>
+          <circle cx="150" cy="352" r="4" fill="#CBD5E1"/>
+        </svg>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+      <path fill="currentColor" d="M0,32 C240,64 480,0 720,24 C960,48 1200,8 1440,28 L1440,60 L0,60 Z"/>
+    </svg>
+  </section>
+
+  <div class="wrap">
+    <section class="section">
+      <div class="panel">
+        <div class="profile">
+          <div class="avatar" aria-hidden="true">SZ</div>
+          <div>
+            <h2 style="font-size:20px;margin:0 0 10px;">Student profile</h2>
+            <div class="profile-grid">
+              <div><dt>Name</dt><dd>SUBOZIHAO</dd></div>
+              <div><dt>Matric number</dt><dd>A206690</dd></div>
+              <div><dt>Programme</dt><dd>Bachelor of Computer Science with Honours</dd></div>
+              <div><dt>Instructor</dt><dd>Dr. Rimaniza binti Zainal Abidin</dd></div>
+              <div><dt>Chosen SDG</dt><dd><span class="badge-sdg">💚 SDG 3 — Good Health and Well-being</span></dd></div>
+              <div><dt>Learning goal</dt><dd>Build one app that stores, fetches, senses and shares its data</dd></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== LABS ============================== -->
+    <section id="labs" class="section">
+      <p class="kicker">Lab activities</p>
+      <h2>Practical exercises</h2>
+      <p class="lead">Completed throughout the Android development course.</p>
+
+      <div class="card-grid">
+
+        <!-- Lab 1 -->
+        <article class="card c-blue">
+          <div class="card-top"><span class="lab-no">Lab 01</span><span class="pill">UI Layout</span></div>
+          <h3>Basic Layout with Jetpack Compose</h3>
+          <p>Explored the fundamental composables and layout structures used to arrange interface elements and build Android screens with Jetpack Compose.</p>
+          <div class="shot"><img src="assets/lab1.png" alt="Lab 1 screenshot"></div>
+          <p class="refl"><b>Reflection:</b> This lab introduced the declarative approach to UI development and helped me understand how composables work together to form a screen.</p>
+          <div class="links">
+            <a href="https://ukmfoliov2.ukm.my/mod/resource/view.php?id=32808">Lab material ↗</a>
+            <a href="https://github.com/a206690/healthpulse">GitHub files ↗</a>
+          </div>
+          <div class="video" data-video="lab1"></div>
+        </article>
+
+        <!-- Lab 2 -->
+        <article class="card c-teal">
+          <div class="card-top"><span class="lab-no">Lab 02</span><span class="pill">Interaction</span></div>
+          <h3>Interaction with Jetpack Compose</h3>
+          <p>Practised handling user input, managing UI state and creating interactive components that respond to user actions.</p>
+          <div class="shot"><img src="assets/lab2.png" alt="Lab 2 screenshot"></div>
+          <p class="refl"><b>Reflection:</b> I learned how state and event handling allow an interface to respond to user actions and update its displayed content.</p>
+          <div class="links">
+            <a href="https://ukmfoliov2.ukm.my/mod/resource/view.php?id=44817">Lab material ↗</a>
+            <a href="https://github.com/a206690/healthpulse">GitHub files ↗</a>
+          </div>
+          <div class="video" data-video="lab2"></div>
+        </article>
+
+        <!-- Lab 3 -->
+        <article class="card c-amber">
+          <div class="card-top"><span class="lab-no">Lab 03</span><span class="pill">Material Design</span></div>
+          <h3>Material Design</h3>
+          <p>Applied Material Design principles and components to create a consistent, readable and structured Android user interface.</p>
+          <div class="shot"><img src="assets/lab3.png" alt="Lab 3 screenshot"></div>
+          <p class="refl"><b>Reflection:</b> This lab strengthened my understanding of visual consistency, reusable UI components and the importance of clear interface hierarchy.</p>
+          <div class="links">
+            <a href="https://ukmfoliov2.ukm.my/mod/resource/view.php?id=52445">Lab material ↗</a>
+            <a href="https://github.com/a206690/healthpulse">GitHub files ↗</a>
+          </div>
+          <div class="video" data-video="lab3"></div>
+        </article>
+
+        <!-- Lab 4 -->
+        <article class="card c-purple">
+          <div class="card-top"><span class="lab-no">Lab 04</span><span class="pill">Navigation</span></div>
+          <h3>Navigation</h3>
+          <p>Learned to organise an Android application into multiple destinations and move between screens through navigation.</p>
+          <div class="shot"><img src="assets/lab4.png" alt="Lab 4 screenshot"></div>
+          <p class="refl"><b>Reflection:</b> I gained a clearer understanding of application flow and how navigation connects different screens into one coherent user experience.</p>
+          <div class="links">
+            <a href="https://ukmfoliov2.ukm.my/mod/resource/view.php?id=62479">Lab material ↗</a>
+            <a href="https://github.com/a206690/healthpulse">GitHub files ↗</a>
+          </div>
+          <div class="video" data-video="lab4"></div>
+        </article>
+
+        <!-- Lab 5 -->
+        <article class="card c-rose">
+          <div class="card-top"><span class="lab-no">Lab 05</span><span class="pill">Data Storage</span></div>
+          <h3>Room</h3>
+          <p>Introduced Room as an abstraction layer over SQLite for storing, retrieving and managing structured application data locally.</p>
+          <div class="shot"><img src="assets/lab5_home.png" alt="Lab 5 Home screen showing records from Room"></div>
+          <div class="shot"><img src="assets/lab5_form.png" alt="Lab 5 Log activity form"></div>
+          <p class="refl"><b>Reflection:</b> I learned the role of entities, data access objects and databases in organising persistent data — and that a Flow from the DAO makes every screen update itself.</p>
+          <div class="links">
+            <a href="https://ukmfoliov2.ukm.my/mod/resource/view.php?id=71729">Lab material ↗</a>
+            <a href="https://github.com/a206690/healthpulse">GitHub files ↗</a>
+          </div>
+          <div class="video" data-video="lab5"></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============================== PROJECTS ============================== -->
+    <section id="projects" class="section">
+      <p class="kicker">Android projects</p>
+      <h2>Applying course concepts</h2>
+      <p class="lead">Both projects follow SDG 3 — Good Health and Well-being.</p>
+
+      <div class="card-grid">
+
+        <article class="card c-green">
+          <div class="card-top"><span class="lab-no">Project 01</span><span class="pill">SDG 3 · Good Health</span></div>
+          <h3>SDG 3 Step Tracker</h3>
+          <p>
+            A six-screen Android application built with Jetpack Compose and Navigation. It records daily
+            walking and shows the total against a goal. <strong>Problem statement:</strong> people walk but
+            never see their number twice, so they cannot tell whether they are improving; SDG 3 target 3.4
+            is about preventing non-communicable disease through behaviour change.
+          </p>
+          <div class="shot"><img src="assets/project1.png" alt="Project 1 screenshot"></div>
+          <p class="refl"><b>What I built:</b> Home, Log activity, History, Record detail, Statistics and
+            Profile — all reading one ViewModel, with StateFlow and an immutable TrackerData data class.</p>
+          <p class="refl"><b>Lessons learned:</b> keeping data in a ViewModel, not in the screen, is what makes
+            six screens share the same numbers without passing anything between them.</p>
+          <div class="links">
+            <a href="Project1_Problem_Statement_A206690.docx">Problem statement ↗</a>
+            <a href="https://github.com/a206690/healthpulse">GitHub repo ↗</a>
+          </div>
+          <div class="video" data-video="project1"></div>
+        </article>
+
+        <article class="card c-blue">
+          <div class="card-top"><span class="lab-no">Project 02</span><span class="pill">SDG 3 · Four pillars</span></div>
+          <h3>SDG 3 Step Tracker — Enhanced</h3>
+          <p>
+            Project 2 upgrades the app into a persistent, connected and hardware-aware application with
+            <strong>nine screens</strong> and all four pillars of the guideline:
+          </p>
+          <p>
+            <strong>Room</strong> for local records · <strong>Firebase Firestore</strong> for the shared
+            community collection · <strong>Retrofit</strong> calling the Open-Meteo Air Quality REST API ·
+            and the <strong>accelerometer</strong> to count steps with a filtered peak rule.
+          </p>
+          <div class="shot"><img src="assets/p2_home.png" alt="Project 2 Home with nine screens"></div>
+          <div class="shot"><img src="assets/p2_environment.png" alt="Project 2 Environment screen with live air quality"></div>
+          <div class="shot"><img src="assets/p2_motion.png" alt="Project 2 Motion Sensor screen"></div>
+          <div class="shot"><img src="assets/p2_cloud_sync.png" alt="Project 2 Community Cloud after sync"></div>
+          <p class="refl"><b>Lessons learned:</b> the four pillars are easier to understand when they share one
+            ViewModel and one UI-state pattern (Idle, Loading, Success, Error). A sensor needs a lifecycle —
+            registered in a DisposableEffect and removed in onDispose.</p>
+          <div class="links">
+            <a href="Project2_Problem_Statement_A206690.pdf">Problem statement ↗</a>
+            <a href="https://github.com/a206690/A206690_SUBOZIHAO_Rimaniza_Project2">GitHub repo ↗</a>
+          </div>
+          <div class="video" data-video="project2"></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============================== REFLECTION ============================== -->
+    <section id="reflection" class="section">
+      <p class="kicker">Overall reflection</p>
+      <h2>Learning journey</h2>
+      <p class="lead">From layout to a connected, persistent, sensor-aware app.</p>
+
+      <div class="timeline">
+        <div class="tl-item" style="--c:#2563EB"><b>Lab 1–2</b><span>Layout &amp; interaction</span></div>
+        <div class="tl-item" style="--c:#D97706"><b>Lab 3</b><span>Material Design</span></div>
+        <div class="tl-item" style="--c:#7C3AED"><b>Lab 4</b><span>Navigation &amp; ViewModel</span></div>
+        <div class="tl-item" style="--c:#E11D48"><b>Lab 5</b><span>Room persistence</span></div>
+        <div class="tl-item" style="--c:#0D9488"><b>Project 1</b><span>Six-screen app</span></div>
+        <div class="tl-item" style="--c:#2E7D32"><b>Project 2</b><span>Cloud, API, sensor</span></div>
+      </div>
+
+      <div class="panel prose">
+        <p>
+          Throughout the lab activities I developed a foundation in Android application development using
+          Kotlin and Jetpack Compose. The exercises introduced me to building layouts, handling user
+          interactions, applying Material Design, navigating between screens and managing local data with
+          Room. These concepts became useful when developing the SDG 3 Step Tracker.
+        </p>
+        <p>
+          Project 1 showed me the value of shared state: one ViewModel and one immutable data class meant
+          six screens stayed consistent. Project 2 showed me that a real app also has to survive a restart,
+          fetch live data, read a sensor and share its records. The biggest challenge was not the UI — it
+          was deciding which layer owns which responsibility, and keeping the network and sensor code out
+          of the screens.
+        </p>
+        <p>
+          The app stays inside SDG 3 target 3.4: it supports the behaviour of walking more, without
+          diagnosing or making medical claims. It also shows live air quality, because outdoor activity is
+          less useful when the air is poor.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================== SKILLS ============================== -->
+    <section id="skills" class="section">
+      <p class="kicker">Skills developed</p>
+      <h2>Technical areas practised</h2>
+      <p class="lead">Through the labs and the two projects.</p>
+      <div class="skills">
+        <div class="skill" style="--c:#2563EB"><b>Kotlin</b><span>Syntax, data classes, coroutines.</span></div>
+        <div class="skill" style="--c:#0D9488"><b>Jetpack Compose</b><span>Declarative Android UI.</span></div>
+        <div class="skill" style="--c:#D97706"><b>Material 3</b><span>Theme, colour, typography, cards, animation.</span></div>
+        <div class="skill" style="--c:#7C3AED"><b>Navigation</b><span>Routes, arguments, shared ViewModel.</span></div>
+        <div class="skill" style="--c:#E11D48"><b>ViewModel &amp; StateFlow</b><span>Shared, lifecycle-safe state.</span></div>
+        <div class="skill" style="--c:#2E7D32"><b>Room Database</b><span>Entity, DAO, database, repository, Flow.</span></div>
+        <div class="skill" style="--c:#0EA5E9"><b>Retrofit &amp; Gson</b><span>REST calls, JSON to Kotlin objects.</span></div>
+        <div class="skill" style="--c:#F59E0B"><b>Firebase Firestore</b><span>Cloud collection sync, community feed.</span></div>
+        <div class="skill" style="--c:#8B5CF6"><b>SensorManager</b><span>Accelerometer listener, step counting.</span></div>
+        <div class="skill" style="--c:#10B981"><b>Git &amp; GitHub Pages</b><span>Version control, hosting this portfolio.</span></div>
+      </div>
+    </section>
+
+    <!-- ============================== RESOURCES ============================== -->
+    <section id="resources" class="section">
+      <p class="kicker">Learning resources</p>
+      <h2>Official materials</h2>
+      <p class="lead">Course materials and references used during the lab activities.</p>
+
+      <div class="card-grid">
+        <div class="card c-blue">
+          <h3>Lab 1 – Basic Layout with Jetpack Compose</h3>
+          <div class="links"><a href="https://ukmfoliov2.ukm.my/mod/resource/view.php?id=32808">UKM Folio learning material ↗</a></div>
+        </div>
+        <div class="card c-teal">
+          <h3>Lab 2 – Interaction with Jetpack Compose</h3>
+          <div class="links"><a href="https://ukmfoliov2.ukm.my/mod/resource/view.php?id=44817">UKM Folio learning material ↗</a></div>
+        </div>
+        <div class="card c-amber">
+          <h3>Lab 3 – Material Design</h3>
+          <div class="links"><a href="https://ukmfoliov2.ukm.my/mod/resource/view.php?id=52445">UKM Folio learning material ↗</a></div>
+        </div>
+        <div class="card c-purple">
+          <h3>Lab 4 – Navigation</h3>
+          <div class="links"><a href="https://ukmfoliov2.ukm.my/mod/resource/view.php?id=62479">UKM Folio learning material ↗</a></div>
+        </div>
+        <div class="card c-rose">
+          <h3>Lab 5 – Room</h3>
+          <div class="links"><a href="https://ukmfoliov2.ukm.my/mod/resource/view.php?id=71729">UKM Folio learning material ↗</a></div>
+        </div>
+        <div class="card c-green">
+          <h3>Android Developers – Jetpack Compose</h3>
+          <div class="links"><a href="https://developer.android.com/develop/ui/compose">Official Android documentation ↗</a></div>
+        </div>
+        <div class="card c-amber">
+          <h3>Open-Meteo Air Quality API</h3>
+          <div class="links"><a href="https://open-meteo.com/en/docs/air-quality-api">REST API documentation ↗</a></div>
+        </div>
+        <div class="card c-blue">
+          <h3>Firebase Firestore</h3>
+          <div class="links"><a href="https://firebase.google.com/docs/firestore">Official Firestore documentation ↗</a></div>
+        </div>
+        <div class="card c-teal">
+          <h3>Android Room</h3>
+          <div class="links"><a href="https://developer.android.com/training/data-storage/room">Official Room documentation ↗</a></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:18px;">
+        <h3 style="margin:0 0 6px;font-size:16px;">AI assistance acknowledgement</h3>
+        <p style="margin:0;color:var(--muted);font-size:13.5px;">
+          AI tools were used to check syntax, review the structure and help write documentation. The app
+          design, the Android implementation and the decisions in this ePortfolio are my own, and I can
+          explain and modify the code live.
+        </p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="wrap">
+  <div class="footer-row">
+    <span>SUBOZIHAO · A206690 · Android Development ePortfolio · UKM</span>
+    <span><a href="https://github.com/a206690/healthpulse">GitHub repository</a></span>
+  </div>
+</footer>
+
+<script>
+  /* ------------------------------------------------------------------
+     YouTube links (full URL or the 11-character id).
+     Leave "" to show "Video not added yet".
+     ------------------------------------------------------------------ */
+  const VIDEOS = {
+    lab1: "",
+    lab2: "https://youtube.com/shorts/Htbcriz-88o",
+    lab3: "https://youtube.com/shorts/pry5wgyIBvo",
+    lab4: "https://youtube.com/shorts/f3A5FFGNFCo",
+    lab5: "https://youtube.com/shorts/YIK0mKMHpsc",
+    project1: "https://youtube.com/shorts/Td1RyFhul9c",
+    project2: "https://youtube.com/shorts/Y_41GpaIjhI"
+  };
+
+  function videoId(value) {
+    if (!value) return "";
+    const s = String(value).trim();
+    const m = s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+    return m ? m[1] : s;
+  }
+
+  document.querySelectorAll(".video").forEach(function (el) {
+    const key = el.dataset.video;
+    const id = videoId(VIDEOS[key]);
+    if (!id) {
+      el.innerHTML = '<span>Video not added yet. Paste the YouTube link into <code>VIDEOS.' + key +
+        '</code> at the bottom of index.html.</span>';
+      return;
+    }
+    const frame = document.createElement("iframe");
+    frame.src = "https://www.youtube.com/embed/" + id;
+    frame.title = key + " VSR";
+    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    frame.allowFullscreen = true;
+    el.appendChild(frame);
+  });
+</script>
+</body>
+</html>
