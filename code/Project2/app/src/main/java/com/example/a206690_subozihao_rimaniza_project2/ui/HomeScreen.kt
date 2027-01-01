@@ -16,6 +16,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -164,16 +165,25 @@ fun HomeScreen(
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onBackground
         )
-        OutlinedButton(onClick = onOpenEnvironment, modifier = Modifier.fillMaxWidth(),
-            shape = MaterialTheme.shapes.small) {
+        Button(onClick = onOpenEnvironment, modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.small,
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.primary,
+                contentColor = MaterialTheme.colorScheme.onPrimary)) {
             Text("Air & Environment (REST API)")
         }
-        OutlinedButton(onClick = onOpenCloud, modifier = Modifier.fillMaxWidth(),
-            shape = MaterialTheme.shapes.small) {
+        Button(onClick = onOpenCloud, modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.small,
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.secondary,
+                contentColor = MaterialTheme.colorScheme.onSecondary)) {
             Text("Community Cloud (Firestore)")
         }
-        OutlinedButton(onClick = onOpenMotion, modifier = Modifier.fillMaxWidth(),
-            shape = MaterialTheme.shapes.small) {
+        Button(onClick = onOpenMotion, modifier = Modifier.fillMaxWidth(),
+            shape = MaterialTheme.shapes.small,
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.tertiary,
+                contentColor = MaterialTheme.colorScheme.onTertiary)) {
             Text("Motion Sensor (accelerometer)")
         }
 

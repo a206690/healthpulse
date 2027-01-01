@@ -26,6 +26,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.Color
 
 /**
  * Project 2 - Screen 7 of 9: Data from the Internet (REST API).
@@ -103,6 +104,7 @@ fun EnvironmentScreen(viewModel: TrackerViewModel, onBack: () -> Unit) {
 
             is AirUiState.Success -> {
                 val c = s.current
+                val aqiTone = aqiColor(c.usAqi)
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = MaterialTheme.shapes.large,
@@ -116,12 +118,12 @@ fun EnvironmentScreen(viewModel: TrackerViewModel, onBack: () -> Unit) {
                             text = "US AQI  ${c.usAqi ?: "\u2014"}",
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface
+                            color = aqiTone
                         )
                         Text(
                             text = aqiLabel(c.usAqi),
                             style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.primary
+                            color = aqiTone
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         DataRow("PM2.5", "${c.pm25 ?: "\u2014"} \u00b5g/m\u00b3")
@@ -196,4 +198,15 @@ private fun aqiLabel(aqi: Int?): String = when {
     aqi <= 200 -> "Unhealthy"
     aqi <= 300 -> "Very unhealthy"
     else -> "Hazardous"
+}
+
+/** Colour for the AQI number: green -> amber -> orange -> red -> purple. */
+private fun aqiColor(aqi: Int?): Color = when {
+    aqi == null -> Color(0xFF5D6B60)
+    aqi <= 50 -> Color(0xFF2E7D32)
+    aqi <= 100 -> Color(0xFFB26A00)
+    aqi <= 150 -> Color(0xFFC2410C)
+    aqi <= 200 -> Color(0xFFB91C1C)
+    aqi <= 300 -> Color(0xFF6D28D9)
+    else -> Color(0xFF7F1D1D)
 }

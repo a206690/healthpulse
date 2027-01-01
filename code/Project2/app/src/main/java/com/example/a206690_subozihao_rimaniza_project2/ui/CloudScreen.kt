@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -86,6 +87,9 @@ fun CloudScreen(viewModel: TrackerViewModel, onBack: () -> Unit) {
             onClick = { viewModel.syncToCloud() },
             enabled = available && records.isNotEmpty() && state !is CloudUiState.Working,
             shape = MaterialTheme.shapes.small,
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.secondary,
+                contentColor = MaterialTheme.colorScheme.onSecondary),
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Sync my records to Firestore")
