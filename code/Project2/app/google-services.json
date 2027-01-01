@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "649226211849",
+    "project_id": "sdg3-tracker",
+    "storage_bucket": "sdg3-tracker.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:649226211849:android:5f0c9bcae51c004aa05ed8",
+        "android_client_info": {
+          "package_name": "com.example.a206690_subozihao_rimaniza_project2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA5RZUArBof2MS2wXTTz3_IZ6RlYXVH0fI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
