@@ -64,30 +64,38 @@ fun MotionScreen(viewModel: TrackerViewModel, onBack: () -> Unit) {
     var listening by remember { mutableStateOf(true) }
     var message by remember { mutableStateOf("") }
 
+    // Shared step rule. The real sensor listener and the demo button both feed
+    // magnitudes through this, so the demo does not bypass the filter.
+    val filteredState = remember { mutableStateOf(9.81f) }
+    val lastStepAtState = remember { mutableStateOf(0L) }
+    val armedState = remember { mutableStateOf(true) }
+
+    fun feedMagnitude(raw: Float, now: Long) {
+        val filtered = 0.7f * filteredState.value + 0.3f * raw
+        filteredState.value = filtered
+        magnitude = filtered
+        if (filtered > 11.5f && armedState.value && now - lastStepAtState.value > 300) {
+            steps += 1
+            lastStepAtState.value = now
+            armedState.value = false
+        } else if (filtered < 10.0f) {
+            armedState.value = true
+        }
+    }
+
     DisposableEffect(accelerometer, listening) {
         if (accelerometer == null || !listening) {
             onDispose { }
         } else {
-            var filtered = 9.81f
-            var lastStepAt = 0L
-            var armed = true
             val listener = object : SensorEventListener {
                 override fun onSensorChanged(event: SensorEvent) {
                     val x = event.values[0]
                     val y = event.values[1]
                     val z = event.values[2]
-                    val raw = sqrt(x * x + y * y + z * z)
-                    filtered = 0.7f * filtered + 0.3f * raw
-                    magnitude = filtered
-
-                    val now = SystemClock.elapsedRealtime()
-                    if (filtered > 11.5f && armed && now - lastStepAt > 300) {
-                        steps += 1
-                        lastStepAt = now
-                        armed = false
-                    } else if (filtered < 10.0f) {
-                        armed = true
-                    }
+                    feedMagnitude(
+                        sqrt(x * x + y * y + z * z),
+                        SystemClock.elapsedRealtime()
+                    )
                 }
 
                 override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
@@ -186,6 +194,19 @@ fun MotionScreen(viewModel: TrackerViewModel, onBack: () -> Unit) {
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(if (listening) "Pause sensor" else "Resume sensor")
+        }
+
+        OutlinedButton(
+            onClick = {
+                // Demo helper: feed a synthetic shake (high then low) through the same rule.
+                val base = SystemClock.elapsedRealtime()
+                repeat(3) { i -> feedMagnitude(16f, base + i * 50L) }
+                repeat(10) { i -> feedMagnitude(9.81f, base + (3 + i) * 50L) }
+            },
+            shape = MaterialTheme.shapes.small,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("Simulate a shake (demo)")
         }
 
         Button(

@@ -23,9 +23,9 @@ It follows the required sections from the Project 2 guidelines:
 | Lab 2–5 screenshots | ✅ added |
 | Project 1 screenshot | ✅ added |
 | Project 2 screenshots | ✅ added (5 images) |
-| Lab 2, 3, 4, 5 videos | ✅ linked (YouTube Shorts) |
+| Lab 2–5 videos | ✅ linked (YouTube Shorts) |
 | Project 1, 2 videos | ✅ linked (YouTube Shorts) |
-| Lab 1 video | ❌ not added yet — slot shows "Video not added yet" |
+| Lab 1 video | ✅ linked (YouTube Shorts) |
 
 The YouTube links are in the `VIDEOS` block at the bottom of `index.html`.
 To add Lab 1 later, set `lab1: "https://youtu.be/..."` (or the Shorts URL) and save.
@@ -84,7 +84,7 @@ The YouTube videos live **inside** the e-Portfolio, together with Lab 1–5 and 
 - [ ] Repository `healthpulse` created and files uploaded
 - [ ] GitHub Pages enabled (Settings → Pages → main / root)
 - [ ] `https://a206690.github.io/healthpulse/` opens
-- [ ] All 7 lab/project video slots work (or Lab 1 marked as no video)
+- [x] All 7 lab/project video slots work
 - [ ] Project 1 / Project 2 problem statement links open
 - [ ] GitHub repo links open (they go to `github.com/a206690/healthpulse`)
 - [ ] Page checked in incognito / another device
